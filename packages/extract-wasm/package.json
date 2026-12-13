@@ -1,0 +1,16 @@
+{
+  "name": "@flarecrawl/extract-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "pkg/flarecrawl_extract_wasm.js",
+  "types": "pkg/flarecrawl_extract_wasm.d.ts",
+  "exports": {
+    ".": "./pkg/flarecrawl_extract_wasm.js",
+    "./flarecrawl_extract_wasm_bg.wasm": "./pkg/flarecrawl_extract_wasm_bg.wasm"
+  },
+  "files": ["pkg"],
+  "scripts": {
+    "build": "wasm-pack build --target web --out-dir pkg --release"
+  }
+}

@@ -1,0 +1,29 @@
+# deps / build
+node_modules/
+.next/
+.open-next/
+.wrangler/
+dist/
+.turbo/
+out/
+build/
+
+# env / secrets
+.env*
+!.env.example
+.env.infra
+.dev.vars
+
+# terraform
+.terraform/
+*.tfstate*
+.terraform.lock.hcl
+*.tfplan
+tfplan
+.terragrunt-cache/
+
+# misc
+.DS_Store
+*.log
+.claude/
+.deepsec/

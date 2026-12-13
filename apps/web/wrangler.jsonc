@@ -1,0 +1,80 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flarecrawl-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "DATA",
+      "bucket_name": "flarecrawl-dev-data"
+    },
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "flarecrawl-dev-data"
+    }
+  ],
+  "vars": {
+    "CF_ACCESS_AUD": "",
+    "CF_ACCESS_TEAM_DOMAIN": "",
+    "CF_ACCESS_JWKS_URL": "",
+    "PLAYGROUND_RATE_LIMIT_PER_MIN": "20",
+    "FLARECRAWL_API_URL": "http://127.0.0.1:8787",
+    "NEXT_PUBLIC_API_URL": "http://127.0.0.1:8787"
+  },
+  "env": {
+    "dev": {
+      "name": "dev-flarecrawl-web",
+      "workers_dev": false,
+      "r2_buckets": [
+        {
+          "binding": "DATA",
+          "bucket_name": "flarecrawl-dev-data"
+        },
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "flarecrawl-dev-data"
+        }
+      ],
+      "vars": {
+        "CF_ACCESS_AUD": "",
+        "CF_ACCESS_TEAM_DOMAIN": "",
+        "CF_ACCESS_JWKS_URL": "",
+        "PLAYGROUND_RATE_LIMIT_PER_MIN": "20",
+        "FLARECRAWL_API_URL": "http://127.0.0.1:8787",
+        "NEXT_PUBLIC_API_URL": "http://127.0.0.1:8787"
+      }
+    },
+    "prod": {
+      "name": "flarecrawl-web",
+      "workers_dev": false,
+      "r2_buckets": [
+        {
+          "binding": "DATA",
+          "bucket_name": "flarecrawl-prod-data"
+        },
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "flarecrawl-prod-data"
+        }
+      ],
+      "vars": {
+        "CF_ACCESS_AUD": "",
+        "CF_ACCESS_TEAM_DOMAIN": "",
+        "CF_ACCESS_JWKS_URL": "",
+        "PLAYGROUND_RATE_LIMIT_PER_MIN": "20",
+        "FLARECRAWL_API_URL": "http://127.0.0.1:8787",
+        "NEXT_PUBLIC_API_URL": "http://127.0.0.1:8787"
+      }
+    }
+  }
+}

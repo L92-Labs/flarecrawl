@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  core-js-pure: false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true

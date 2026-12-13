@@ -1,0 +1,978 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap");
+
+:root {
+  --bg: #0a0f0d;
+  --bg-elev: #121a16;
+  --surface: #16201b;
+  --text: #e8f2ec;
+  --text-muted: #8aa396;
+  --border: #24352c;
+  --primary: #3dff9a;
+  --primary-fg: #04140c;
+  --accent: #ff6b3d;
+  --danger: #ff5c7a;
+  --success: #3dff9a;
+  --glow: rgba(61, 255, 154, 0.18);
+  --font-display: "Syne", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* 10.5vw keeps the one-word hero mark inside the phone gutter (it is ~7.9em wide). */
+  --fs-display: clamp(2rem, 10.5vw, 5.5rem);
+  --fs-h1: clamp(1.75rem, 4vw, 2.5rem);
+  --fs-h2: 1.25rem;
+  --fs-body: 1.05rem;
+  --fs-sm: 0.85rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius: 2px;
+  --gutter: 1.25rem;
+  --container: 72rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, var(--glow), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(255, 107, 61, 0.12), transparent 50%),
+    linear-gradient(180deg, #0c1410 0%, var(--bg) 40%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* Text for assistive tech only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-5) 0;
+  animation: rise 0.7s var(--ease) both;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.15rem;
+}
+
+.brand:hover {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  /* Pushes the links right, and keeps them right-aligned if they wrap under the brand. */
+  margin-left: auto;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  /* Larger tap target without changing the nav height. */
+  padding: 0.4rem 0.25rem;
+  margin: -0.4rem -0.25rem;
+}
+.nav-links a:hover {
+  color: var(--text);
+}
+
+/* Compact labels keep brand + both links on one line down to ~346px wide. */
+@media (max-width: 479px) {
+  .nav-links {
+    gap: var(--space-3);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition:
+    transform 0.18s var(--ease),
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: 0 0 0 0 var(--glow);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px var(--glow);
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.hero {
+  min-height: calc(100svh - 88px);
+  display: grid;
+  /* minmax(0, 1fr) stops the word mark's min-content from widening the track. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "brand"
+    "copy"
+    "request";
+  align-content: center;
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wide: word mark on top, intro and CTAs on the left, the first request on the right. */
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "brand brand"
+      "copy request";
+    column-gap: var(--space-7);
+  }
+}
+
+.hero-brand {
+  grid-area: brand;
+  font-size: var(--fs-display);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  margin: 0;
+  animation: rise 0.8s var(--ease) 0.05s both;
+}
+
+.hero-brand span {
+  color: var(--primary);
+}
+
+.hero-copy {
+  grid-area: copy;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.hero-line {
+  max-width: 34rem;
+  color: var(--text-muted);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  margin: 0;
+  animation: rise 0.8s var(--ease) 0.15s both;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  animation: rise 0.8s var(--ease) 0.25s both;
+}
+
+/* First request panel: real request and response text, built from the API contract. */
+.hero > .request {
+  grid-area: request;
+  min-width: 0;
+  border-top: 2px solid var(--primary);
+  animation: rise 0.8s var(--ease) 0.2s both;
+}
+
+.request-part + .request-part {
+  border-top: 1px solid var(--border);
+}
+
+.request-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.method {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.request-mono {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.request-muted,
+.request-note {
+  color: var(--text-muted);
+}
+
+.request-note {
+  margin-left: auto;
+  font-size: 0.72rem;
+}
+
+.request-head .copy-btn {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem !important;
+  font-size: 0.75rem !important;
+}
+
+.request-code {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  /* Long base URLs wrap at their hyphens instead of forcing a sideways scroll. */
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.request-str {
+  color: var(--primary);
+}
+
+/* Phones: keeps the longest curl and response lines on one line. */
+@media (max-width: 479px) {
+  .request-code {
+    font-size: 0.72rem;
+  }
+}
+
+.section {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: var(--fs-h1);
+  letter-spacing: -0.04em;
+  margin: 0 0 var(--space-3);
+}
+
+.section p.lead {
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin: 0 0 var(--space-6);
+}
+
+/* Feature rows: the copy on the left, the evidence for it on the right. */
+.features {
+  display: grid;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.feature:last-child {
+  padding-bottom: 0;
+}
+
+.feature-text h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-h2);
+  letter-spacing: -0.03em;
+}
+
+.feature-text p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.feature-text code,
+.feature-note code {
+  color: var(--text);
+}
+
+.feature-visual {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.feature-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 900px) {
+  .feature {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+/* Small mono chip, shared by pipeline steps and MCP tool names. */
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.chip-accent {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.pipeline,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipe-arrow {
+  color: var(--text-muted);
+}
+
+.evidence {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.evidence-key {
+  color: var(--text-muted);
+}
+
+/* Renderer ladder: three rungs, each heavier than the one before. */
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder li {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.ladder li:nth-child(2) {
+  border-color: color-mix(in srgb, var(--text-muted) 45%, var(--border));
+}
+
+.ladder li:nth-child(3) {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.ladder strong {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.ladder code {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Connector: a rule from one rung to the next, tipped with a chevron. */
+.ladder li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: calc(var(--space-7) - 8px);
+  border-top: 1px solid var(--text-muted);
+}
+
+.ladder li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--space-7) + 6px);
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--text-muted);
+  border-right: 1px solid var(--text-muted);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Phones: the ladder climbs downward. */
+@media (max-width: 719px) {
+  .ladder {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+  }
+
+  .ladder li:not(:last-child)::after {
+    top: calc(100% + 1px);
+    left: var(--space-5);
+    width: auto;
+    height: calc(var(--space-6) - 8px);
+    border-top: 0;
+    border-left: 1px solid var(--text-muted);
+  }
+
+  .ladder li:not(:last-child)::before {
+    top: calc(100% + var(--space-6) - 12px);
+    right: auto;
+    left: calc(var(--space-5) - 4px);
+    transform: rotate(135deg);
+  }
+}
+
+/* Endpoint index: eight /v2 routes in two columns, /mcp closing on a full row. */
+.endpoints {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.endpoints li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: 2px;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.endpoints .method {
+  grid-row: 1 / span 2;
+}
+
+.endpoints code {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.endpoint-summary {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+@media (min-width: 640px) {
+  .endpoints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .endpoints li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.playground {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+
+.usage-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.usage-strip strong {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.usage-muted {
+  color: var(--text-muted);
+}
+
+.usage-sep {
+  color: var(--border);
+}
+
+.usage-recent {
+  color: var(--text-muted);
+  max-width: 28rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usage-refresh {
+  margin-left: auto;
+  padding: 0.25rem 0.55rem !important;
+  font-size: 0.7rem !important;
+}
+
+.playground-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.playground-head h1 {
+  margin: 0;
+  font-size: var(--fs-h1);
+  letter-spacing: -0.04em;
+}
+
+.playground-head p {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+}
+
+.panel-pad {
+  padding: var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.field input[type="url"],
+.field input[type="text"],
+.field input[type="search"],
+.field textarea,
+.field select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* Drop the UA searchfield chrome so the query box matches the other inputs. */
+.field input[type="search"] {
+  appearance: none;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.mode-tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.mode-tab.active {
+  color: var(--bg);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  align-items: center;
+}
+
+.presets-secondary {
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.presets-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-right: var(--space-1);
+}
+
+.preset-chip {
+  appearance: none;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.preset-chip:hover {
+  border-color: var(--primary);
+}
+
+.field-row {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.result-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.result-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.35rem;
+  cursor: pointer;
+}
+
+.result-tab.active {
+  color: var(--primary);
+}
+
+.results {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 960px) {
+  .results {
+    grid-template-columns: 1fr 1fr;
+    min-height: 28rem;
+  }
+}
+
+.result-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+}
+
+.result-pane header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.result-body {
+  flex: 1;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.status-line {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  min-height: 1.25rem;
+}
+
+.status-line.error {
+  color: var(--danger);
+}
+
+.status-line.ok {
+  color: var(--success);
+}
+
+/* Closing band: full-bleed, the first request and the same two actions as the hero. */
+.cta-band {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 55% 90% at 100% 0%, var(--glow), transparent 70%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 12px,
+      color-mix(in srgb, var(--primary) 4%, transparent) 12px,
+      color-mix(in srgb, var(--primary) 4%, transparent) 13px
+    ),
+    var(--bg-elev);
+}
+
+.cta-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.cta-band h2 {
+  margin: 0;
+  font-size: var(--fs-h1);
+  letter-spacing: -0.04em;
+}
+
+.cta-request {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+}
+
+.cta-base {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: break-word;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .cta-row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-7);
+  }
+
+  .cta-actions {
+    justify-content: flex-end;
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-6) 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

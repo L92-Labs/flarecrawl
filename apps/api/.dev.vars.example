@@ -1,0 +1,11 @@
+# Copy to .dev.vars in this directory (gitignored).
+# Local:  wrangler dev --env dev
+# Remote: printf '%s' "$ADMIN_TOKEN" | wrangler secret put ADMIN_TOKEN --env dev
+#
+# Dev Worker: http://127.0.0.1:8787
+# Mint a caller key (not a wrangler var — keep fc- keys in your shell / .env):
+#   curl -sS -X POST http://127.0.0.1:8787/admin/keys \
+#     -H "Authorization: Bearer $ADMIN_TOKEN" \
+#     -H "content-type: application/json" \
+#     -d '{"name":"dev"}'
+ADMIN_TOKEN=

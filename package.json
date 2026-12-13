@@ -1,0 +1,26 @@
+{
+  "name": "flarecrawl",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Cloudflare-native Firecrawl-shaped scrape/crawl/map/extract API",
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @flarecrawl/web dev",
+    "dev:api": "pnpm --filter @flarecrawl/api dev",
+    "dev": "concurrently -n web,api -c blue,green \"pnpm dev:web\" \"pnpm dev:api\"",
+    "build:wasm": "pnpm --filter @flarecrawl/extract-wasm build",
+    "build": "pnpm build:wasm && pnpm --filter @flarecrawl/web build && pnpm --filter @flarecrawl/api build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @flarecrawl/web lint",
+    "test": "pnpm build:wasm && pnpm --filter @flarecrawl/api test",
+    "test:e2e": "pnpm build:wasm && pnpm --filter @flarecrawl/api test:e2e",
+    "bench:extract": "pnpm build:wasm && FLARECRAWL_BENCH=1 pnpm --filter @flarecrawl/api bench:extract",
+    "bench:extract:live": "pnpm build:wasm && FLARECRAWL_BENCH=1 FLARECRAWL_BENCH_LIVE=1 pnpm --filter @flarecrawl/api bench:extract",
+    "test:e2e:live": "FLARECRAWL_E2E=1 bash scripts/e2e-live.sh"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@flarecrawl/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "pnpm --filter @flarecrawl/extract-wasm build",
+    "prebuild": "pnpm --filter @flarecrawl/extract-wasm build",
+    "dev": "wrangler dev --env dev",
+    "deploy": "wrangler deploy --env=${npm_config_env:-dev}",
+    "build": "wrangler deploy --dry-run --env=${npm_config_env:-dev}",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.unit.config.ts && vitest run --config vitest.config.ts",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "bench:extract": "vitest run --config vitest.bench.config.ts"
+  },
+  "dependencies": {
+    "@firecrawl/anydoc-wasm": "^0.2.5",
+    "@flarecrawl/extract-wasm": "workspace:*",
+    "@flarecrawl/shared": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.36.0",
+    "hono": "4.13.26",
+    "pdfjs-dist": "6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/workers-types": "5.20261210.1",
+    "typescript": "7.0.2",
+    "vitest": "^4.1.12",
+    "wrangler": "4.173.1"
+  }
+}
