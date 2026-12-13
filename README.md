@@ -11,7 +11,7 @@ Cloudflare Workers and exposes an HTTP API, MCP tools and a Next.js playground.
 
 ## Local setup
 
-Use Node.js 22, pnpm 11.16.0, Rust with rustup and wasm-pack. From the
+Use Node.js 24, pnpm 11.16.0, Rust with rustup and wasm-pack. From the
 repository root run the following commands.
 
 ```sh
