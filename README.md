@@ -1,9 +1,13 @@
 # Flarecrawl
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Turn web pages into Markdown, structured data and links. Flarecrawl runs on
 Cloudflare Workers and exposes an HTTP API, MCP tools and a Next.js playground.
 
 [Try the playground](https://crawl.l92-labs.com/playground) · [API source](apps/api/src) · [TypeScript SDK](packages/sdk)
+
+![Flarecrawl playground with page extraction controls](docs/images/flarecrawl-home.webp)
 
 ## Local setup
 
@@ -24,6 +28,14 @@ The API listens on port 8787 and the playground on port 3000. Use the local
 key creation example in [the API template](apps/api/.dev.vars.example).
 Set `FLARECRAWL_PLAYGROUND_KEY` in `apps/web/.env.local` to the returned
 key and restart the web process. Keep both files private.
+
+## Check the local API
+
+With the development server running, use a second terminal to check the KV, R2 and D1 bindings.
+
+```sh
+curl -fsS http://localhost:8787/readyz
+```
 
 ## Test and build
 
@@ -49,3 +61,7 @@ Rendering and Workers AI for the features you use. Set your web origin in
 at your own Worker. Configure deployment secrets separately.
 
 [MIT license](LICENSE)
+
+## Releases
+
+After CI passes on main, maintainers can push a stable version tag such as `v1.2.3` to publish [release notes and source archives](https://github.com/L92-Labs/flarecrawl/releases).
